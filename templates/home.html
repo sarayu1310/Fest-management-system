@@ -1,0 +1,99 @@
+{% extends 'base.html'%}
+
+{% block head %}
+<title>Home</title>
+{% endblock %}
+
+{% block body %}
+<div class="home-navbar">
+    <h1 class="nav-logo">Fest 2024</h1>
+    <ul class="nav-el">
+        <a href="#welcome">
+            <li>Home</li>
+        </a>
+        <a href="#events">
+            <li>Events</li>
+        </a>
+        <a href="#about">
+            <li>About</li>
+        </a>
+    </ul>
+</div>
+<div id="welcome" class="home-welcome">
+    <div class="welcome-text">
+        <h1>IIT Kharagpur Fest Website</h1>
+        <p>Welcome to the home page of our Website!</p>
+    </div>
+    <div class="home-login">
+        <div class="home-buttons">
+            <a href="{{ url_for('login') }}">
+                <p>Login</p>
+            </a>
+            <a href="{{ url_for('register') }}">
+                <p>Register</p>
+            </a>
+        </div>
+    </div>
+</div>
+
+<div id="events" class="home-events">
+    <h1>Events</h1>
+    {% for event in events %}
+    <div class="event-card">
+        <img class="event-img" src="{{ url_for('static', filename='images/tech_fest.jpg') }}" alt="tech fest">
+        <div class="event-head">
+            <h1 class="event-name">{{event[1]}}</h1>
+            <p class="event-venue">{{event[2]}}</p>
+        </div>
+        <p class="event-desc">{{ ' '.join(event[3].split()[:3]) }}<span id="three-dots-{{ event[0] }}"
+                class="three-dots">...</span>
+            <span id="full-desc-{{ event[0] }}" class="full-desc">{{ ' '.join(event[3].split()[3:]) }}</span>
+            <button class="read-more-btn" id="read-more-btn-{{ event[0] }}"
+                onclick="changeReadMore('{{ event[0] }}')">Read More</button>
+        </p>
+
+        <div class="event-body">
+            <div id="event-timings-{{ event[0] }}" class="event-timings">
+                <p>{{event[4]}}</p>
+                <p>{{event[5]}}</p>
+            </div>
+            <div class="hr-line"></div>
+            <h2 class="event-type">{{event[6]}}</h2>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div id="about" class="home-about">
+    <h1 class="about-head">About</h1>
+    <div class="about-body">
+        <p>
+        The <strong>College Fest Management System</strong> streamlines how institutes plan and run
+        festivals. It offers secure, role-based access for administrators, students, volunteers,
+        organizers, and participants—keeping everyone aligned and productive.
+        </p>
+        <ul style="margin-top:1rem; text-align:left; line-height:1.6;">
+        <li>• Centralized event creation, scheduling, and announcements</li>
+        <li>• Role-specific dashboards with secure access controls</li>
+        <li>• Fast registration, participation tracking, and accommodations</li>
+        <li>• Real-time updates with a scalable, API-driven backend</li>
+        </ul>
+        <p style="margin-top:1rem;">
+        Built for reliability and simplicity, the platform reduces manual effort, improves
+        coordination, and delivers a modern experience for large-scale college fests.
+        </p>
+    </div>
+</div>
+
+<div class="home-footer">
+    <h1>Contact</h1>
+    <table class="contact-body">
+        <tr>
+            <td class="contact-td">Sarayu Gosika</td>
+            <td class="contact-td email">sarayu123@gmail.com</td>
+        </tr>
+    </table>
+    <div class="hr-line"></div>
+</div>
+
+{% endblock %}
